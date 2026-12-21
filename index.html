@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pahulayan Beach Resort — Day Tour &amp; Overnight, Opol</title>
+  <meta name="description" content="Family beach resort 25 minutes from Cagayan de Oro. Check cottage and room availability, see the full price, and reserve with a 50% GCash downpayment.">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="logo" href="#top" aria-label="Pahulayan Beach Resort home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="13" r="7"/><path d="M2 23c4 0 4-3 7-3s3 3 7 3 4-3 7-3 3 3 7 3"/><path d="M2 28c4 0 4-3 7-3s3 3 7 3 4-3 7-3 3 3 7 3"/></svg>
+        Pahulayan
+      </a>
+      <nav aria-label="Main">
+        <a href="#stay">Stay</a>
+        <a href="#rates">Rates</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-primary btn-sm" href="#book">Reserve</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">Opol, Misamis Oriental · 25 min from CDO</p>
+        <h1>Your Sunday beach,<br>already sorted.</h1>
+        <p class="lead">Shallow, calm water for the kids, shaded nipa cottages for the titas, and grills ready for the liempo. See exactly what's free and what it costs before you go.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#book">Check availability</a>
+          <a class="btn btn-ghost-light" href="#rates">See rates</a>
+        </div>
+      </div>
+      <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c120-30 240-30 360 0s240 30 360 0 240-30 360 0 240 30 360 0v40H0z"/></svg>
+    </section>
+
+    <section class="section" id="stay">
+      <div class="container">
+        <p class="eyebrow">What's here</p>
+        <h2>Made for big family days</h2>
+        <div class="amenities">
+          <article><span class="ico" aria-hidden="true">≈</span><h3>Calm, shallow shore</h3><p>Waist-deep for 40 meters out. Lifeguard on duty 8 AM – 5 PM.</p></article>
+          <article><span class="ico" aria-hidden="true">◎</span><h3>Kiddie &amp; adult pools</h3><p>Fresh water, cleaned every morning. Free for all entrance-paying guests.</p></article>
+          <article><span class="ico" aria-hidden="true">▲</span><h3>Grill stations</h3><p>Bring your own food — no corkage. Rent a grill and charcoal at the gate.</p></article>
+          <article><span class="ico" aria-hidden="true">♪</span><h3>Videoke pavilion</h3><p>Until 10 PM. Quiet hours after that so overnight guests can sleep.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="rates">
+      <div class="container">
+        <p class="eyebrow">Rates</p>
+        <h2>Simple prices, no surprise fees</h2>
+        <p class="muted rate-note">Weekends and holidays add <strong id="peakPct">20%</strong> to cottage and room rates. Entrance fees stay the same every day.</p>
+        <div class="rate-grid">
+          <div class="card">
+            <h3>Entrance (per person)</h3>
+            <table class="rate-table" id="entranceTable"></table>
+            <p class="muted small">Kids 2 and below are free. Seniors and PWDs get 20% off with a valid ID.</p>
+          </div>
+          <div class="card">
+            <h3>Cottages &amp; rooms</h3>
+            <table class="rate-table" id="unitTable"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="book">
+      <div class="container">
+        <p class="eyebrow">Reserve</p>
+        <h2>Check availability &amp; reserve</h2>
+        <div class="book-layout">
+          <form id="bookForm" class="book-form" novalidate>
+            <div class="card">
+              <h3 class="step-title"><span>1</span> Type of visit</h3>
+              <div class="toggle" role="radiogroup" aria-label="Type of visit">
+                <label><input type="radio" name="mode" value="day" checked><strong>Day tour</strong><small>8 AM – 5 PM</small></label>
+                <label><input type="radio" name="mode" value="night"><strong>Overnight</strong><small>2 PM check-in · 12 NN out</small></label>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="step-title"><span>2</span> Guests</h3>
+              <div class="guests">
+                <div class="stepper-row"><div><strong>Adults</strong><small>13 and up</small></div><div class="stepper" data-key="adults"></div></div>
+                <div class="stepper-row"><div><strong>Kids</strong><small>3 – 12 years</small></div><div class="stepper" data-key="kids"></div></div>
+                <div class="stepper-row"><div><strong>Senior / PWD</strong><small>20% off entrance, ID needed</small></div><div class="stepper" data-key="seniors"></div></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="step-title"><span>3</span> <span id="dateStepTitle">Date</span></h3>
+              <div class="nights hidden" id="nightsRow">
+                <div><strong>Nights</strong><small id="checkoutText"></small></div>
+                <div class="stepper" data-key="nights"></div>
+              </div>
+              <div class="cal-head">
+                <button class="icon-btn" type="button" id="prevMonth" aria-label="Previous month">‹</button>
+                <strong id="monthLabel"></strong>
+                <button class="icon-btn" type="button" id="nextMonth" aria-label="Next month">›</button>
+              </div>
+              <div class="cal" id="calendar" role="grid" aria-label="Pick a date"></div>
+              <div class="legend">
+                <span><i class="dot free"></i>Available</span>
+                <span><i class="dot few"></i>Few left</span>
+                <span><i class="dot full"></i>Full</span>
+                <span><i class="dot peak"></i>Peak rate</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="step-title"><span>4</span> <span id="unitStepTitle">Cottage</span></h3>
+              <p class="muted small" id="unitHint"></p>
+              <div class="units" id="unitList"></div>
+              <p class="error" id="capError" role="alert"></p>
+            </div>
+
+            <div class="card">
+              <h3 class="step-title"><span>5</span> Add-ons</h3>
+              <div class="addons" id="addonList"></div>
+            </div>
+
+            <div class="card">
+              <h3 class="step-title"><span>6</span> Contact</h3>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="gName">Name for the reservation</label>
+                  <input id="gName" autocomplete="name" required>
+                  <small class="error" id="gNameErr"></small>
+                </div>
+                <div class="field">
+                  <label for="gPhone">Mobile number</label>
+                  <input id="gPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="09XX XXX XXXX" required>
+                  <small class="error" id="gPhoneErr"></small>
+                </div>
+              </div>
+            </div>
+          </form>
+
+          <aside class="receipt" aria-label="Price summary">
+            <p class="eyebrow">Your reservation</p>
+            <p class="receipt-when" id="rWhen">Pick a date</p>
+            <ul class="lines" id="rLines"></ul>
+            <div class="total"><span>Total</span><strong id="rTotal">₱0</strong></div>
+            <div class="down"><span>Downpayment (50%) via GCash</span><strong id="rDown">₱0</strong></div>
+            <div class="down muted-line"><span>Balance at the gate</span><span id="rBal">₱0</span></div>
+            <button class="btn btn-primary btn-block" id="reserveBtn" type="submit" form="bookForm" disabled>Reserve now</button>
+            <p class="small receipt-muted" id="rWhy">Choose a date to continue.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="faq">
+      <div class="container prose">
+        <p class="eyebrow">FAQ</p>
+        <h2>Before you go</h2>
+        <details><summary>Can we bring our own food and drinks?</summary><p>Yes. No corkage for food. For bottled liquor we ask ₱100 per bottle, and no glass bottles near the pools.</p></details>
+        <details><summary>What if it rains?</summary><p>If PAGASA raises a storm signal for Misamis Oriental on your date, you can move your reservation once for free within 60 days, or get your downpayment back.</p></details>
+        <details><summary>How does the downpayment work?</summary><p>Send 50% to our GCash number on your confirmation within 24 hours. Unpaid reservations are released after that. Pay the balance in cash or GCash at the gate.</p></details>
+        <details><summary>Is there parking?</summary><p>Free parking for 40 cars and a covered motorcycle area. Jeepney groups can drop off at the gate.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div><a class="logo" href="#top">Pahulayan</a><p>Purok 3, Barra, Opol, Misamis Oriental</p></div>
+      <div><p><strong>Front desk</strong></p><p>0917 555 0198 · 7 AM – 9 PM</p></div>
+      <div><p><strong>GCash</strong></p><p>0917 555 0198 · Pahulayan Resort</p></div>
+    </div>
+  </footer>
+
+  <dialog id="doneDialog" aria-labelledby="doneTitle">
+    <div class="done">
+      <p class="eyebrow">Reservation received</p>
+      <h2 id="doneTitle">See you at the beach!</h2>
+      <p class="code" id="doneCode"></p>
+      <p id="doneText"></p>
+      <ol class="next-steps">
+        <li>Send <strong id="doneDown"></strong> to GCash <strong>0917 555 0198</strong> within 24 hours.</li>
+        <li>Put your code <strong id="doneCode2"></strong> in the GCash message.</li>
+        <li>Show this code at the gate and pay the balance of <strong id="doneBal"></strong>.</li>
+      </ol>
+      <form method="dialog"><button class="btn btn-secondary" type="submit">Done</button></form>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
